@@ -7,7 +7,13 @@ Statische Seite ohne Build-Schritt (wie timber-frame). Deploy über Netlify dire
 - `schrift/` – Archivo, selbst gehostet
 - `sardinien-korsika-2027/` – Törnseite, unverändert von timber-frame.ch übernommen
 
-Neuen Törn im Countdown eintragen: in `index.html` die Liste `toerns` im Script am Seitenende ergänzen.
+Neuen Törn im Countdown eintragen: in `js/start.js` die Liste `toerns` ergänzen.
+
+## Sicherheit
+
+- `_headers` setzt die Sicherheits-Header (Content-Security-Policy u. a.). Keine Inline-Skripte in den HTML-Seiten: JavaScript gehört in `js/` bzw. `admin/admin.js`, sonst blockiert es der Browser.
+- `js/toern.js` gilt für alle Törnseiten; welcher Törn gemeint ist, steht im Attribut `data-toern` des Script-Tags.
+- Neue externe Quellen (Bilder, Einbettungen) müssen in `_headers` freigegeben werden.
 
 ## Reservationssystem
 

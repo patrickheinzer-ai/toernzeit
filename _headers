@@ -1,0 +1,31 @@
+# Sicherheits-Header für toernzeit.ch (Netlify)
+# Doku: https://docs.netlify.com/routing/headers/
+
+# --- Für alle Antworten ---------------------------------------------------
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Resource-Policy: same-site
+
+# --- Startseite: nur eigene Dateien, keine Inline-Skripte ---------------------
+/
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin
+
+/index.html
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin
+
+# --- Törnseiten: zusätzlich Windy-Wetterkarte und Platzhalterbilder (picsum) ---
+/sardinien-korsika-2027/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://picsum.photos https://fastly.picsum.photos; connect-src 'self'; frame-src https://embed.windy.com; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin
+
+# --- Verwaltung der Reservationen ---------------------------------------------
+/admin/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'
+  Cross-Origin-Opener-Policy: same-origin
+  Cache-Control: no-store
