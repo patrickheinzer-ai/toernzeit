@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Törnzeit – Segeltörns im Mittelmeer mit kleiner Crew</title>
-<meta name="description" content="Meilentörns, Ausbildungstörns und Feriensegeln im Mittelmeer. Nächste Törns: Sardinien und Korsika, 4.–18. September 2027, ab Olbia. Skipper Patrick Heinzer.">
+<title>Törnzeit – Mitsegeln ab Sardinien mit Patrick</title>
+<meta name="description" content="Privat mitsegeln auf einer 48-Fuss-Yacht ab Olbia, Sardinien. Zwei Wochen im September 2027, kleine Crew, Kosten geteilt. Anfängerinnen und Anfänger willkommen.">
 <link rel="canonical" href="https://toernzeit.ch/">
-<meta property="og:title" content="Törnzeit – Segeltörns im Mittelmeer">
-<meta property="og:description" content="Meilentörns, Ausbildungstörns und Feriensegeln. Nächste Törns: Sardinien und Korsika, September 2027.">
+<meta property="og:title" content="Törnzeit – Mitsegeln ab Sardinien">
+<meta property="og:description" content="Privat mitsegeln auf einer 48-Fuss-Yacht ab Olbia. September 2027, kleine Crew, Kosten geteilt.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_CH">
 <meta property="og:url" content="https://toernzeit.ch/">
@@ -17,19 +17,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1F2B'/%3E%3Cpath d='M8 38c8-10 16-10 24 0s16 10 24 0' fill='none' stroke='%2345C2AE' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* Archivo (SIL Open Font License), selbst gehostet: keine Anfragen an Google */
   @font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(schrift/archivo.woff2) format("woff2-variations")}
   :root{
-    --nacht:#F7F4EE;      /* Seitenhintergrund: Segeltuch */
-    --tiefe:#EDF2F4;      /* Flächen: heller Dunst */
-    --planke:#FFFFFF;     /* Karten */
-    --tuch:#0B1F2B;       /* Text: Tiefsee */
-    --dunst:#55707C;      /* Sekundärtext */
-    --smeraldo:#128F7E;   /* Akzent: Wasser der Costa Smeralda */
-    --smeraldo-hell:#45C2AE;
-    --linie:rgba(11,31,43,.12);
-    --font:"Archivo","Helvetica Neue",Arial,sans-serif;
-    --rand:clamp(20px,5vw,64px);
+    --nacht:#F7F4EE;--tiefe:#EDF2F4;--planke:#FFFFFF;--tuch:#0B1F2B;--dunst:#55707C;--smeraldo:#128F7E;--sand:#EFE8DA;
+    --linie:rgba(11,31,43,.12);--font:"Archivo","Helvetica Neue",Arial,sans-serif;--rand:clamp(20px,5vw,64px);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -38,21 +29,19 @@
   a{color:inherit}
   :focus-visible{outline:2px solid var(--smeraldo);outline-offset:3px;border-radius:2px}
   .innen{max-width:1240px;margin:0 auto;padding-inline:var(--rand)}
-
-  /* Schrift: eine Familie, zwei Breiten. Schmal und schwer wie Rumpfbeschriftung. */
-  h1,h2,h3,.schmal{font-stretch:62%;font-weight:800;line-height:.95;letter-spacing:-.005em}
-  h2{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:1.2rem}
-  h3{font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1}
+  h1,h2,h3{font-stretch:62%;font-weight:800;line-height:.95;letter-spacing:-.005em}
+  h2{font-size:clamp(2.4rem,6vw,4.2rem);margin-bottom:1.2rem;text-wrap:balance}
+  h3{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1}
   p.lead{font-size:1.15rem;color:var(--dunst);max-width:58ch}
+  .kicker{color:var(--smeraldo);font-weight:600;font-size:.95rem;margin-bottom:.6rem}
 
-  /* Knöpfe */
-  .knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.5rem;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;border:1.5px solid transparent;transition:background .2s,color .2s,border-color .2s;cursor:pointer}
+  .knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.5rem;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;border:1.5px solid transparent;transition:background .2s,color .2s,border-color .2s;cursor:pointer;font-family:inherit}
   .knopf.voll{background:var(--smeraldo);color:#fff}
   .knopf.voll:hover{background:var(--tuch);color:#fff}
-  .knopf.rand{border-color:rgba(11,31,43,.35);color:var(--tuch)}
+  .knopf.rand{border-color:rgba(11,31,43,.35);color:var(--tuch);background:transparent}
   .knopf.rand:hover{border-color:var(--tuch);background:rgba(11,31,43,.06)}
+  .knopf:disabled{opacity:.55;cursor:default}
 
-  /* Kopfzeile */
   header{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
   header.fest{background:rgba(247,244,238,.92);backdrop-filter:blur(12px);border-color:var(--linie)}
   .leiste{display:flex;align-items:center;justify-content:space-between;height:76px;gap:1.5rem}
@@ -65,101 +54,86 @@
   .menue{display:none;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(11,31,43,.35);background:none;color:var(--tuch);cursor:pointer;font-size:0}
   .menue span,.menue span::before,.menue span::after{display:block;width:18px;height:2px;background:currentColor;margin:auto;position:relative;content:""}
   .menue span::before{position:absolute;top:-6px}.menue span::after{position:absolute;top:6px}
-  @media(max-width:900px){
-    .menue{display:block}
-    .rechts .knopf{display:none}
+  @media(max-width:960px){
+    .menue{display:block}.rechts .knopf{display:none}
     nav.haupt{position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--nacht);border-bottom:1px solid var(--linie);padding:.5rem var(--rand) 1.2rem;display:none}
     nav.haupt.offen{display:flex}
     nav.haupt a{padding:.9rem 0;border-bottom:1px solid var(--linie);font-size:1.1rem}
   }
 
-  /* Hero */
   .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
-  .hero picture,.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%;z-index:-2}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%;z-index:-2}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
     linear-gradient(180deg,rgba(247,244,238,.35) 0%,rgba(247,244,238,0) 22%),
     linear-gradient(0deg,var(--nacht) 0%,rgba(247,244,238,.92) 22%,rgba(247,244,238,.55) 45%,rgba(247,244,238,0) 70%)}
-  .hero .innen>*{min-width:0}
-  .hero .innen{width:100%;padding-block:120px clamp(40px,7vh,84px);display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:end}
-  .hero h1{font-size:clamp(5rem,17vw,15rem);line-height:.8;margin-left:-.04em;text-wrap:balance}
-  .hero p{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:46ch;margin:1.8rem 0 2rem;color:var(--tuch)}
+  .hero .innen{width:100%;padding-block:120px clamp(40px,7vh,84px)}
+  .hero h1{font-size:clamp(3.2rem,9vw,7.5rem);line-height:.9;margin-left:-.03em;max-width:14ch;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--smeraldo)}
+  .hero p{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:52ch;margin:1.6rem 0 2rem;color:var(--tuch)}
   .hero .knoepfe{display:flex;flex-wrap:wrap;gap:.8rem}
+  .hero .merk{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:2.2rem;font-size:.92rem;color:var(--dunst)}
+  .hero .merk span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--smeraldo);margin-right:.5rem;vertical-align:2px}
+  @media(max-width:900px){.hero::after{background:linear-gradient(0deg,var(--nacht) 0%,rgba(247,244,238,.94) 30%,rgba(247,244,238,.7) 52%,rgba(247,244,238,0) 78%)}}
 
-  /* Die Uhr: das eine laute Element */
-  .uhr{border-left:2px solid var(--smeraldo);padding:.2rem 0 .2rem 1.4rem;min-width:250px}
-  .uhr .zahl{font-stretch:62%;font-weight:800;font-size:clamp(4rem,8vw,6.5rem);line-height:.85;color:var(--smeraldo);font-variant-numeric:tabular-nums}
-  .uhr .einheit{font-size:1.05rem;font-weight:600;margin-top:.5rem}
-  .uhr .ziel{color:var(--dunst);font-size:.95rem;margin-top:.15rem}
-  .uhr .rest{font-variant-numeric:tabular-nums;color:var(--tuch);font-size:.95rem;margin-top:.7rem}
-  @media(max-width:900px){
-    .hero::after{background:linear-gradient(0deg,var(--nacht) 0%,rgba(247,244,238,.94) 30%,rgba(247,244,238,.7) 52%,rgba(247,244,238,0) 78%)}
-    .hero .innen{grid-template-columns:1fr;gap:2.2rem}
-    .uhr{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;min-width:0}
-    .uhr .zahl{font-size:3.6rem}
-    .uhr .rest{display:none}
-  }
+  section.block{padding-block:clamp(72px,11vw,130px)}
+  .kopfzeile{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;align-items:end;margin-bottom:3rem}
+  @media(max-width:860px){.kopfzeile{grid-template-columns:1fr}}
 
-  /* Eckdaten */
-  .eckdaten{border-block:1px solid var(--linie);background:var(--tiefe)}
-  .eckdaten dl{display:grid;grid-template-columns:repeat(4,1fr)}
-  .eckdaten div{padding:2rem 1.5rem 2rem 0;border-right:1px solid var(--linie);margin-right:1.5rem}
-  .eckdaten div:last-child{border:0;margin:0}
-  .eckdaten dt{font-stretch:62%;font-weight:800;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1}
-  .eckdaten dd{color:var(--dunst);font-size:.95rem;margin-top:.4rem}
-  @media(max-width:760px){
-    .eckdaten dl{grid-template-columns:1fr 1fr}
-    .eckdaten div{border-right:0;margin:0;padding:1.4rem 1rem 1.4rem 0;border-bottom:1px solid var(--linie)}
-    .eckdaten div:nth-last-child(-n+2){border-bottom:0}
-  }
-
-  section.block{padding-block:clamp(72px,11vw,140px)}
-
-  /* Segelarten: Text in Spalten, keine Karten */
-  .arten{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3.5rem;border-top:1px solid var(--linie)}
-  .arten article{padding:2rem 2rem 0 0;border-right:1px solid var(--linie);margin-right:2rem}
-  .arten article:last-child{border:0;margin:0;padding-right:0}
-  .arten h3{margin-bottom:.9rem}
-  .arten p{color:var(--dunst)}
-  .arten .fuer{color:var(--tuch);margin-top:1rem;font-size:.95rem}
-  @media(max-width:860px){
-    .arten{grid-template-columns:1fr}
-    .arten article{border-right:0;margin:0;padding:1.8rem 0;border-bottom:1px solid var(--linie)}
-  }
-
-  /* Törns */
   .toerns{background:var(--tiefe)}
-  .toernliste{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin-top:3.5rem}
-  .toern{display:flex;flex-direction:column;background:var(--planke);border:1px solid var(--linie);border-radius:6px;overflow:hidden;text-decoration:none;transition:box-shadow .3s}
+  .toernliste{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+  @media(max-width:860px){.toernliste{grid-template-columns:1fr}}
+  .toern{display:flex;flex-direction:column;background:var(--planke);border:1px solid var(--linie);border-radius:8px;overflow:hidden;transition:box-shadow .3s}
   .toern:hover{box-shadow:0 18px 40px -24px rgba(11,31,43,.35)}
-  .toern .bild{position:relative;aspect-ratio:16/10;overflow:hidden}
+  .toern .bild{position:relative;aspect-ratio:16/9;overflow:hidden}
   .toern .bild img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
   .toern:hover .bild img{transform:scale(1.04)}
-  .toern .art{position:absolute;left:16px;top:16px;background:var(--tuch);color:#fff;font-size:.82rem;font-weight:600;padding:.35rem .8rem;border-radius:999px}
-  .toern .text{padding:1.8rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
+  .toern .kw{position:absolute;left:16px;top:16px;background:var(--tuch);color:#fff;font-size:.82rem;font-weight:600;padding:.35rem .8rem;border-radius:999px}
+  .toern .text{padding:1.6rem 1.8rem 1.8rem;display:flex;flex-direction:column;gap:.9rem;flex:1}
   .toern .datum{color:var(--smeraldo);font-weight:600;font-size:1rem}
-  .toern .frei{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--dunst);margin-top:-.2rem}
+  .toern h3{font-size:clamp(1.7rem,2.6vw,2.2rem)}
+  .toern p{color:var(--dunst)}
+  .toern .frei{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--dunst)}
   .toern .frei .punkte{display:flex;gap:3px}
   .toern .frei .punkte i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--smeraldo);display:block}
   .toern .frei .punkte i.g{background:var(--tuch);border-color:var(--tuch)}
   .toern .frei .punkte i.r{background:var(--smeraldo)}
   .toern .frei b{color:var(--tuch)}
-  .toern .frei .freitext{padding:0;display:inline}
-  .toern p{color:var(--dunst)}
-  .toern .fuss{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-top:auto;padding-top:1.2rem;border-top:1px solid var(--linie)}
-  .toern .preis{font-stretch:62%;font-weight:800;font-size:2.1rem;line-height:1}
+  .toern .frei .freitext{display:inline}
+  .uhr{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;background:var(--sand);border-radius:6px;padding:.9rem 1rem;margin-top:.2rem}
+  .uhr div{text-align:center}
+  .uhr b{display:block;font-stretch:62%;font-weight:800;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1;font-variant-numeric:tabular-nums}
+  .uhr small{display:block;font-size:.72rem;color:var(--dunst);margin-top:.25rem;text-transform:uppercase;letter-spacing:.06em}
+  .uhr.vorbei{display:block;text-align:center;font-weight:600;color:var(--dunst)}
+  .toern .fuss{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-top:auto;padding-top:1.2rem;border-top:1px solid var(--linie);flex-wrap:wrap}
+  .toern .preis{font-stretch:62%;font-weight:800;font-size:2rem;line-height:1}
   .toern .preis small{display:block;font-stretch:100%;font-weight:400;font-size:.85rem;color:var(--dunst);margin-top:.3rem}
-  .toern .mehr{font-weight:600;border-bottom:1.5px solid var(--smeraldo);padding-bottom:2px}
-  @media(max-width:760px){.toernliste{grid-template-columns:1fr}}
+  .toern .aktionen{display:flex;gap:.5rem;flex-wrap:wrap}
+  .toern .aktionen .knopf{min-height:42px;padding:0 1.1rem;font-size:.92rem}
 
+  .prinzip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linie)}
+  .prinzip article{padding:2rem 2rem 0 0;border-right:1px solid var(--linie);margin-right:2rem}
+  .prinzip article:last-child{border:0;margin:0;padding-right:0}
+  .prinzip .nr{font-stretch:62%;font-weight:800;font-size:2.6rem;color:var(--smeraldo);line-height:1;margin-bottom:.6rem}
+  .prinzip h3{margin-bottom:.8rem;font-size:1.5rem}
+  .prinzip p{color:var(--dunst)}
+  @media(max-width:860px){.prinzip{grid-template-columns:1fr}.prinzip article{border-right:0;margin:0;padding:1.6rem 0;border-bottom:1px solid var(--linie)}}
+  .kosten{margin-top:3.5rem;background:var(--sand);border-radius:8px;padding:clamp(1.6rem,3vw,2.4rem);display:grid;grid-template-columns:1.1fr .9fr;gap:2rem 3rem;align-items:start}
+  @media(max-width:860px){.kosten{grid-template-columns:1fr}}
+  .kosten h3{margin-bottom:.8rem}
+  .kosten p{color:var(--dunst)}
+  .kosten p+p{margin-top:.8rem}
+  .kosten table{width:100%;border-collapse:collapse;font-size:.98rem}
+  .kosten td{padding:.6rem 0;border-bottom:1px solid rgba(11,31,43,.1);vertical-align:top}
+  .kosten td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+  .kosten tr.summe td{border:0;padding-top:.9rem;font-stretch:62%;font-weight:800;font-size:1.3rem}
+  .kosten td small{display:block;color:var(--dunst);font-weight:400;font-size:.85rem}
 
-  /* Skipper */
   .skipper .innen{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,90px);align-items:center}
-  .skipper img{border-radius:6px;box-shadow:0 24px 50px -30px rgba(11,31,43,.45);aspect-ratio:3/4;object-fit:cover;width:100%}
-  .skipper p{color:var(--dunst);margin-top:1.1rem;max-width:56ch}
-  .skipper p.name{color:var(--smeraldo);font-weight:600;margin:0 0 .6rem}
-  .hinweis{background:rgba(18,143,126,.1);border-left:2px solid var(--smeraldo);padding:.7rem 1rem;color:var(--tuch)!important;font-size:.95rem}
   @media(max-width:860px){.skipper .innen{grid-template-columns:1fr}}
-  .werdegang{margin-top:clamp(48px,7vw,90px);display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(32px,6vw,90px)}
+  .skipper img{border-radius:8px;box-shadow:0 24px 50px -30px rgba(11,31,43,.45);aspect-ratio:3/4;object-fit:cover;width:100%}
+  .skipper p{color:var(--dunst);margin-top:1.1rem;max-width:56ch}
+  .skipper p.zitat{color:var(--tuch);font-size:1.15rem;font-weight:500;border-left:3px solid var(--smeraldo);padding-left:1rem;margin-top:1.6rem}
+  .werdegang{margin-top:clamp(48px,7vw,90px);display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(32px,6vw,90px);align-items:start}
   .werdegang h3{margin-bottom:1.4rem}
   .werdegang ol,.werdegang ul{list-style:none}
   .werdegang li{display:grid;grid-template-columns:7.5rem 1fr auto;gap:1rem;padding:.85rem 0;border-top:1px solid var(--linie);font-size:.98rem;align-items:baseline}
@@ -175,29 +149,37 @@
   .werdegang .summe{margin-bottom:1.4rem;display:flex;gap:2rem}
   .werdegang .summe div{font-stretch:62%;font-weight:800;font-size:2.4rem;line-height:1}
   .werdegang .summe small{display:block;font-stretch:100%;font-weight:400;font-size:.9rem;color:var(--dunst);margin-top:.3rem}
-  @media(max-width:860px){
-    .werdegang{grid-template-columns:1fr}
-    .werdegang li{grid-template-columns:5.5rem 1fr auto;gap:.7rem}
-  }
-  @media(max-width:480px){
-    .werdegang li{grid-template-columns:1fr auto}
-    .werdegang ol .wann{grid-column:1/-1;font-size:.85rem;padding-bottom:.1rem}
-  }
+  @media(max-width:860px){.werdegang{grid-template-columns:1fr}.werdegang li{grid-template-columns:5.5rem 1fr auto;gap:.7rem}}
+  @media(max-width:480px){.werdegang li{grid-template-columns:1fr auto}.werdegang ol .wann{grid-column:1/-1;font-size:.85rem;padding-bottom:.1rem}}
 
-  /* Fragen */
+  .schiff{background:var(--tiefe)}
+  .schiff .raster{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,6vw,80px);align-items:center}
+  @media(max-width:860px){.schiff .raster{grid-template-columns:1fr}}
+  .schiff img{border-radius:8px;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .schiff dl{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.5rem;margin-top:1.6rem}
+  .schiff dt{font-stretch:62%;font-weight:800;font-size:1.6rem;line-height:1}
+  .schiff dd{color:var(--dunst);font-size:.92rem;margin-top:.25rem}
+  .schiff p{color:var(--dunst);margin-top:1rem}
+
+  .revier .mosaik{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2.5rem}
+  @media(max-width:700px){.revier .mosaik{grid-template-columns:1fr}}
+  .revier figure{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/5}
+  .revier figure img{width:100%;height:100%;object-fit:cover}
+  .revier figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.2rem;background:linear-gradient(transparent,rgba(11,31,43,.75));color:#fff}
+  .revier figcaption b{display:block;font-stretch:62%;font-weight:800;font-size:1.3rem}
+  .revier figcaption span{font-size:.85rem;opacity:.9}
+
   .fragen{background:var(--tiefe)}
   .fragen .innen{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,90px)}
+  @media(max-width:860px){.fragen .innen{grid-template-columns:1fr}}
   details{border-bottom:1px solid var(--linie)}
   details:first-of-type{border-top:1px solid var(--linie)}
-  summary{list-style:none;cursor:pointer;padding:1.4rem 2.5rem 1.4rem 0;font-weight:600;font-size:1.12rem;position:relative}
+  summary{list-style:none;cursor:pointer;padding:1.3rem 2.5rem 1.3rem 0;font-weight:600;font-size:1.08rem;position:relative}
   summary::-webkit-details-marker{display:none}
   summary::after{content:"+";position:absolute;right:.2rem;top:50%;translate:0 -50%;font-size:1.6rem;font-weight:300;color:var(--smeraldo);transition:rotate .2s}
   details[open] summary::after{rotate:45deg}
-  details p{color:var(--dunst);padding:0 2.5rem 1.5rem 0;max-width:62ch}
-  @media(max-width:860px){.fragen .innen{grid-template-columns:1fr}}
+  details p{color:var(--dunst);padding:0 2.5rem 1.4rem 0;max-width:62ch}
 
-  /* Reservieren und Fuss */
-  .reservieren{background:var(--tiefe)}
   .res-raster{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(32px,6vw,90px);margin-top:2.5rem;align-items:start}
   @media(max-width:860px){.res-raster{grid-template-columns:1fr}}
   .res-form .reihe{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -224,21 +206,22 @@
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .res-seite h3{margin-bottom:.6rem}
   .res-seite p{color:var(--dunst)}
-  .wege{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem}
+  .res-seite ol{color:var(--dunst);padding-left:1.2rem;margin-top:.8rem;font-size:.95rem}
+  .res-seite li{margin-bottom:.4rem}
+  .wege{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+
   footer{border-top:1px solid var(--linie);padding-block:3rem 2.2rem;color:var(--dunst);font-size:.95rem}
   footer .spalten{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem}
+  @media(max-width:760px){footer .spalten{grid-template-columns:1fr}}
   footer h4{color:var(--tuch);font-size:1rem;margin-bottom:.8rem;font-weight:600}
   footer ul{list-style:none}
   footer li{margin-bottom:.45rem}
   footer a{text-decoration:none}
   footer a:hover{color:var(--tuch)}
+  footer .adresse{margin-top:.8rem}
+  footer .claim{margin-top:.8rem;max-width:38ch}
   footer .unten{margin-top:2.5rem;padding-top:1.4rem;border-top:1px solid var(--linie);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.88rem}
-  @media(max-width:760px){footer .spalten{grid-template-columns:1fr}}
-
-  @media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *{transition:none!important}
-  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -246,13 +229,15 @@
 <header id="kopf">
   <div class="innen leiste">
     <a class="marke" href="#top" aria-label="Törnzeit, zur Startseite">
-      <svg viewBox="0 0 68 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 14c10-12 20-12 30 0s20 12 30 0"/><path d="M4 30c10-12 20-12 30 0s20 12 30 0" stroke="#45C2AE"/></svg>
+      <svg viewBox="0 0 68 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 14c10-12 20-12 30 0s20 12 30 0"/><path d="M4 30c10-12 20-12 30 0s20 12 30 0" stroke="#128F7E"/></svg>
       törnzeit
     </a>
     <nav class="haupt" id="nav" aria-label="Hauptnavigation">
       <a href="#toerns">Törns</a>
-      <a href="#segelarten">Segelarten</a>
+      <a href="#so">So segeln wir</a>
       <a href="#skipper">Skipper</a>
+      <a href="#schiff">Schiff</a>
+      <a href="#revier">Revier</a>
       <a href="#fragen">Fragen</a>
     </nav>
     <div class="rechts">
@@ -267,97 +252,109 @@
   <section class="hero">
     <img class="bg" src="bilder/hero-amwind.jpg" alt="Am Wind vor der Küste: Gischt über dem Vorschiff, Sonne und tiefblaues Meer" fetchpriority="high">
     <div class="innen">
-      <div>
-        <h1>Törnzeit.</h1>
-        <p>Meilen sammeln, segeln lernen oder einfach Ferien unter Segeln machen: Törns im Mittelmeer mit kleiner Crew. Anfängerinnen und Anfänger sind willkommen.</p>
-        <div class="knoepfe">
-          <a class="knopf voll" href="#toerns">Törns ansehen</a>
-          <a class="knopf rand" href="#reservieren">Platz reservieren</a>
-        </div>
+      <p class="kicker">Privat mitsegeln, September 2027</p>
+      <h1>Komm mit <em>an Bord.</em></h1>
+      <p>Ich bin Patrick, segle seit Jahren im Mittelmeer und nehme im September 2027 zwei Wochen lang kleine Crews mit ab Sardinien. Kein kommerzielles Angebot: Wir teilen uns Schiff, Kosten und Bordarbeit. Erfahrung brauchst du keine, Lust aufs Meer schon.</p>
+      <div class="knoepfe">
+        <a class="knopf voll" href="#toerns">Zu den Törns</a>
+        <a class="knopf rand" href="#so">So segeln wir</a>
       </div>
-      <aside class="uhr" aria-label="Countdown bis zum nächsten Törn">
-        <div class="zahl" id="tage">4.9.</div>
-        <div>
-          <div class="einheit" id="einheit">September 2027</div>
-          <div class="ziel">bis Leinen los in Olbia</div>
-        </div>
-        <div class="rest" id="rest"></div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="eckdaten" aria-label="Eckdaten der nächsten Törns">
-    <dl class="innen">
-      <div><dt>2 Wochen</dt><dd>Sardinien und Korsika, 4.–18. September 2027</dd></div>
-      <div><dt>48 Fuss</dt><dd>Beneteau Oceanis 46.1, Baujahr 2023</dd></div>
-      <div><dt>4 Kabinen</dt><dd>Doppelkabinen, jede mit eigener Nasszelle</dd></div>
-      <div><dt>CHF 650</dt><dd>pro Person und Woche</dd></div>
-    </dl>
-  </section>
-
-  <section class="block" id="segelarten">
-    <div class="innen">
-      <h2>Drei Arten,<br>einen Törn zu segeln.</h2>
-      <p class="lead">Nicht jede Crew will dasselbe vom Meer. Bei jedem Törn steht deshalb dabei, worum es in der Woche geht.</p>
-      <div class="arten">
-        <article>
-          <h3>Meilentörn</h3>
-          <p>Lange Schläge, Wachen, Navigation bei Tag und Nacht. Für alle, die Seemeilen und Erfahrung für den Hochseeausweis sammeln.</p>
-          <p class="fuer">Für dich, wenn du Meilen brauchst.</p>
-        </article>
-        <article>
-          <h3>Ausbildungstörn</h3>
-          <p>Hafenmanöver, Ankern, Segeltrimm, Törnplanung. Du übernimmst Schritt für Schritt mehr Verantwortung an Bord.</p>
-          <p class="fuer">Für dich, wenn du sicherer werden willst.</p>
-        </article>
-        <article>
-          <h3>Feriensegeln</h3>
-          <p>Von Bucht zu Bucht, baden, gut essen, abends im Hafen. Du packst so viel mit an, wie du Lust hast.</p>
-          <p class="fuer">Für dich, wenn du das Meer geniessen willst.</p>
-        </article>
-      </div>
+      <div class="merk"><span>8 Plätze pro Törn</span><span>48-Fuss-Yacht, Baujahr 2023</span><span>ab Olbia, Sardinien</span><span>CHF 650 pro Person und Woche</span></div>
     </div>
   </section>
 
   <section class="block toerns" id="toerns">
     <div class="innen">
-      <h2>Die nächsten Törns.</h2>
-      <p class="lead">Zwei Wochen nacheinander mit demselben Schiff, der Andromaca, Start und Ziel jeweils Olbia. Du kannst eine Woche buchen oder beide.</p>
-
+      <div class="kopfzeile">
+        <div><p class="kicker">Törns 2027</p><h2>Zwei Wochen, eine Yacht, zwei Crews.</h2></div>
+        <p class="lead">Die Andromaca liegt beide Wochen in Olbia. Du kommst eine Woche mit oder bleibst für beide. Die Uhren laufen bis Leinen los am Samstagnachmittag.</p>
+      </div>
       <div class="toernliste">
-        <a class="toern" href="sardinien-korsika-2027/">
+        <article class="toern" id="kw36">
           <div class="bild">
             <img src="bilder/la-maddalena.jpg" alt="Blick über die Inseln des La-Maddalena-Archipels" loading="lazy">
-            <span class="art">Feriensegeln</span>
+            <span class="kw">KW 36</span>
           </div>
           <div class="text">
-            <div class="datum">4.–11. September 2027</div>
+            <div class="datum">Sa 4. – Sa 11. September 2027</div>
+            <h3>Segeln ab Sardinien</h3>
+            <p>Costa Smeralda, La-Maddalena-Archipel und bei passendem Wetter hinüber nach Bonifacio. Kurze Schläge, viele Badebuchten, abends im Hafen.</p>
+            <div class="uhr" data-start="2027-09-04T14:00:00+02:00" aria-label="Countdown bis zum Start">
+              <div><b>–</b><small>Tage</small></div><div><b>–</b><small>Std</small></div><div><b>–</b><small>Min</small></div><div><b>–</b><small>Sek</small></div>
+            </div>
             <div class="frei" data-toern="woche-1"><span class="punkte"></span><span class="freitext">Plätze werden geladen …</span></div>
-            <h3>Segeln ab Sardinien, KW 36</h3>
-            <p>Costa Smeralda, La-Maddalena-Archipel und bei passendem Wetter hinüber nach Bonifacio. Kurze Distanzen, viele Badebuchten.</p>
             <div class="fuss">
-              <div class="preis">CHF 650<small>pro Person</small></div>
-              <span class="mehr">Törn ansehen</span>
+              <div class="preis">CHF 650<small>pro Person, Kostenbeteiligung</small></div>
+              <div class="aktionen">
+                <a class="knopf rand" href="sardinien-korsika-2027/">Details</a>
+                <a class="knopf voll" href="#reservieren" data-wahl="woche-1">Reservieren</a>
+              </div>
             </div>
           </div>
-        </a>
+        </article>
 
-        <a class="toern" href="sardinien-korsika-2027/woche-2/">
+        <article class="toern" id="kw37">
           <div class="bild">
             <img src="bilder/bonifacio.jpg" alt="Die Kreideklippen von Bonifacio auf Korsika" loading="lazy">
-            <span class="art">Feriensegeln</span>
+            <span class="kw">KW 37</span>
           </div>
           <div class="text">
-            <div class="datum">11.–18. September 2027</div>
+            <div class="datum">Sa 11. – Sa 18. September 2027</div>
+            <h3>Segeln ab Sardinien</h3>
+            <p>Dasselbe Revier mit neuer Crew: Lavezzi-Inseln, Bonifacio, Santa Teresa di Gallura. Auf Wunsch eine Doppelkabine für dich allein.</p>
+            <div class="uhr" data-start="2027-09-11T14:00:00+02:00" aria-label="Countdown bis zum Start">
+              <div><b>–</b><small>Tage</small></div><div><b>–</b><small>Std</small></div><div><b>–</b><small>Min</small></div><div><b>–</b><small>Sek</small></div>
+            </div>
             <div class="frei" data-toern="woche-2"><span class="punkte"></span><span class="freitext">Plätze werden geladen …</span></div>
-            <h3>Segeln ab Sardinien, KW 37</h3>
-            <p>Dasselbe Revier mit neuer Crew: Lavezzi-Inseln, Bonifacio, Santa Teresa di Gallura. Doppelkabine zur Einzelnutzung möglich.</p>
             <div class="fuss">
               <div class="preis">CHF 650<small>pro Person, Kabine allein CHF 1200</small></div>
-              <span class="mehr">Törn ansehen</span>
+              <div class="aktionen">
+                <a class="knopf rand" href="sardinien-korsika-2027/woche-2/">Details</a>
+                <a class="knopf voll" href="#reservieren" data-wahl="woche-2">Reservieren</a>
+              </div>
             </div>
           </div>
-        </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="so">
+    <div class="innen">
+      <div class="kopfzeile">
+        <div><p class="kicker">So segeln wir</p><h2>Eine Crew, keine Kundschaft.</h2></div>
+        <p class="lead">Ich bin nicht Reiseveranstalter, sondern Skipper aus Leidenschaft. Das prägt, wie es an Bord zugeht.</p>
+      </div>
+      <div class="prinzip">
+        <article>
+          <div class="nr">1</div>
+          <h3>Alle sind Crew</h3>
+          <p>Jede und jeder darf ans Steuer, niemand muss. Wir setzen gemeinsam Segel, ankern, kochen und räumen auf. Wer zum ersten Mal an Bord ist, lernt am ersten Tag die Grundlagen, danach packst du mit an, so viel du magst.</p>
+        </article>
+        <article>
+          <div class="nr">2</div>
+          <h3>Kosten geteilt</h3>
+          <p>Charter, Versicherung und Endreinigung teilen wir durch die Köpfe, ich zahle meinen Anteil mit. Diesel, Hafengebühren und Essen laufen über eine gemeinsame Bordkasse. Kein Gewinn, keine versteckten Posten.</p>
+        </article>
+        <article>
+          <div class="nr">3</div>
+          <h3>Wetter entscheidet mit</h3>
+          <p>Die Route ist ein Vorschlag. Bei Mistral bleiben wir in den Buchten Sardiniens, bei ruhiger See segeln wir hinüber nach Korsika. Sicherheit geht vor Plan, und die schönsten Tage sind oft die ungeplanten.</p>
+        </article>
+      </div>
+
+      <div class="kosten">
+        <div>
+          <h3>Was eine Woche kostet</h3>
+          <p>Der Törnbeitrag von CHF 650 deckt die Yacht, die Kautionsversicherung, Endreinigung und Bettwäsche. Dazu kommt die Bordkasse, die wir vor Ort gemeinsam führen und am Ende abrechnen. Die Anreise nach Olbia organisierst du selbst; ab Zürich fliegt man anderthalb Stunden.</p>
+          <p>Mit der Reservation merkst du dir deinen Platz vor. Fest gebucht ist er, sobald die Anzahlung von CHF 300 bei mir ist. Der Rest ist bis Ende Juni 2027 fällig.</p>
+        </div>
+        <table>
+          <tr><td>Törnbeitrag pro Person<small>Yacht, Versicherung, Reinigung, Wäsche</small></td><td>CHF 650</td></tr>
+          <tr><td>Bordkasse, Richtwert<small>Diesel, Häfen, Essen und Trinken an Bord</small></td><td>ca. CHF 250</td></tr>
+          <tr><td>Anreise Olbia<small>Flug oder Fähre, selbst organisiert</small></td><td>ab ca. CHF 200</td></tr>
+          <tr class="summe"><td>Richtwert pro Woche</td><td>ca. CHF 1100</td></tr>
+        </table>
       </div>
     </div>
   </section>
@@ -366,10 +363,12 @@
     <div class="innen">
       <img src="bilder/skipper.jpg" alt="Patrick am Steuer, Rettungsweste und Mütze, dahinter das Kielwasser" loading="lazy">
       <div>
-        <p class="name">Dein Skipper</p>
+        <p class="kicker">Dein Skipper</p>
         <h2>Patrick</h2>
-        <p>Ich segle seit vielen Jahren, vor allem im Mittelmeer und auf dem Atlantik, und nehme am liebsten Crews mit, in denen Erfahrene und Neulinge zusammen an Bord sind. Ruhig, gut vorbereitet und ohne Drill: Jede und jeder darf ans Steuer, niemand muss.</p>
+        <p>Ich segle seit über zwanzig Jahren, zuerst auf dem Zugersee, dann im Mittelmeer, in Kroatien und auf dem Atlantik. 2024 habe ich den Hochseeschein und den Swiss Offshore Skipper gemacht, seither nehme ich eigene Crews mit.</p>
+        <p>Am liebsten habe ich gemischte Crews: Leute mit Erfahrung, die mit anpacken, und Neulinge, die zum ersten Mal spüren, wie das Schiff am Wind loszieht. Ruhig, gut vorbereitet und ohne Drill.</p>
         <p>Zu Hause bin ich in Hünenberg See am Zugersee. Wenn ich nicht auf dem Wasser bin, stehe ich in der Werkstatt und baue Möbel aus Massivholz.</p>
+        <p class="zitat">«Das Schönste am Segeln: Am Abend weisst du genau, was du heute gemacht hast.»</p>
       </div>
     </div>
 
@@ -404,32 +403,72 @@
     </div>
   </section>
 
+  <section class="block schiff" id="schiff">
+    <div class="innen raster">
+      <img src="bilder/andromaca-cockpit.jpg" alt="Cockpit der Andromaca mit Doppelsteuerstand und Bimini" loading="lazy">
+      <div>
+        <p class="kicker">Das Schiff</p>
+        <h2>Andromaca</h2>
+        <p>Eine Beneteau Oceanis 46.1 aus dem Jahr 2023, gechartert bei Spartivento in Olbia. Viel Platz im Cockpit, ein heller Salon und vier Doppelkabinen mit je eigener Nasszelle. Sie segelt gutmütig und schnell genug, dass es Spass macht.</p>
+        <dl>
+          <div><dt>48 Fuss</dt><dd>14,6 Meter Länge</dd></div>
+          <div><dt>4 Kabinen</dt><dd>je 2 Kojen, eigene Nasszelle</dd></div>
+          <div><dt>2023</dt><dd>Baujahr, Comfort Line</dd></div>
+          <div><dt>8 Plätze</dt><dd>plus Skipper</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block revier" id="revier">
+    <div class="innen">
+      <div class="kopfzeile">
+        <div><p class="kicker">Das Revier</p><h2>Nordsardinien und die Strasse von Bonifacio.</h2></div>
+        <p class="lead">Granitinseln, türkises Wasser und auf der anderen Seite die weissen Klippen Korsikas. Kurze Distanzen zwischen den Ankerplätzen, dazu verlässlicher Nachmittagswind. Ein Revier, das Anfängerinnen entspannt und Erfahrene nicht langweilt.</p>
+      </div>
+      <div class="mosaik">
+        <figure><img src="bilder/la-maddalena.jpg" alt="" loading="lazy"><figcaption><b>La Maddalena</b><span>Nationalpark mit sieben Hauptinseln und unzähligen Buchten</span></figcaption></figure>
+        <figure><img src="bilder/bonifacio.jpg" alt="" loading="lazy"><figcaption><b>Bonifacio</b><span>Korsikas Festungsstadt hoch über dem Fjordhafen</span></figcaption></figure>
+        <figure><img src="bilder/lavezzi.jpg" alt="" loading="lazy"><figcaption><b>Lavezzi</b><span>Granitfelsen und Sandbuchten in der Strasse von Bonifacio</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section class="block fragen" id="fragen">
     <div class="innen">
       <div>
-        <h2>Fragen vor dem Ablegen.</h2>
+        <p class="kicker">Fragen</p>
+        <h2>Bevor du zusagst.</h2>
         <p class="lead">Steht deine Frage nicht hier, schreib mir einfach.</p>
       </div>
       <div>
         <details open>
           <summary>Brauche ich Segelerfahrung?</summary>
-          <p>Nein. Beim Feriensegeln schauen wir uns am ersten Tag die Grundlagen an Bord an, danach kannst du überall mit anpacken. Bei Meilen- und Ausbildungstörns steht bei der Ausschreibung, was du mitbringen solltest.</p>
+          <p>Nein. Am ersten Tag schauen wir uns gemeinsam Schiff, Sicherheit und die wichtigsten Handgriffe an. Danach kannst du überall mitmachen, am Steuer, an den Winschen, beim Anlegen. Wer schon Erfahrung hat, bekommt gern mehr Verantwortung.</p>
+        </details>
+        <details>
+          <summary>Was ist mit Seekrankheit?</summary>
+          <p>Im September sind die Distanzen kurz und wir segeln meist in Küstennähe. Wer empfindlich ist, nimmt am ersten Tag vorsorglich ein Mittel aus der Apotheke und bleibt an Deck mit Blick zum Horizont. Bei den meisten legt es sich nach einem Tag.</p>
         </details>
         <details>
           <summary>Wie wohnt man an Bord?</summary>
-          <p>Die Andromaca hat vier Doppelkabinen, jede mit eigener Nasszelle, dazu einen grossen Salon mit Sitzgruppe. In der zweiten Woche kannst du eine Doppelkabine auch allein nutzen.</p>
+          <p>Die Andromaca hat vier Doppelkabinen, jede mit eigener Nasszelle, dazu einen grossen Salon. Du teilst dir die Kabine mit einer Person deiner Wahl oder einem anderen Crewmitglied. In KW 37 kannst du eine Doppelkabine auch allein nutzen.</p>
+        </details>
+        <details>
+          <summary>Wie läuft das mit den Kosten genau?</summary>
+          <p>Der Törnbeitrag von CHF 650 geht vorab an mich und deckt Yacht, Versicherung und Reinigung. Vor Ort legen alle den gleichen Betrag in die Bordkasse, aus der Diesel, Hafengebühren und Einkäufe bezahlt werden. Am Ende rechnen wir ab, was übrig ist, kommt zurück.</p>
+        </details>
+        <details>
+          <summary>Was passiert, wenn ich absagen muss?</summary>
+          <p>Bis Ende Mai 2027 erhältst du die Anzahlung zurück, wenn ich den Platz neu besetzen kann. Danach hilft eine eigene Reiserücktrittsversicherung. Sag mir früh Bescheid, dann finden wir fast immer eine Lösung.</p>
         </details>
         <details>
           <summary>Wann und wo geht es los?</summary>
-          <p>Wir treffen uns am Samstagnachmittag zwischen 14 und 16 Uhr im Hafen von Olbia/Portisco. Der Törn endet am Samstag darauf gegen 9 Uhr mit dem Ausschiffen.</p>
+          <p>Treffpunkt ist am Samstag zwischen 14 und 16 Uhr in der Marina von Olbia/Portisco. Der Törn endet am Samstag darauf gegen 9 Uhr mit dem Ausschiffen. Der Flughafen Olbia ist 20 Minuten entfernt.</p>
         </details>
         <details>
           <summary>Was muss ich mitnehmen?</summary>
-          <p>Auf der Törnseite findest du eine vollständige Packliste zum Abhaken, von den Dokumenten bis zur Segelkleidung.</p>
-        </details>
-        <details>
-          <summary>Steht die Route fest?</summary>
-          <p>Die Route ist ein Vorschlag. Wind und Wetter entscheiden mit, und die Überfahrt nach Korsika segeln wir nur, wenn es passt.</p>
+          <p>Auf der Törnseite findest du eine Packliste zum Abhaken. Wichtig: weiche Tasche statt Hartschalenkoffer, Schuhe mit heller Sohle, Sonnenschutz und ein warmer Pulli für die Abende.</p>
         </details>
       </div>
     </div>
@@ -437,6 +476,7 @@
 
   <section class="block reservieren" id="reservieren">
     <div class="innen">
+      <p class="kicker">Mitsegeln</p>
       <h2>Platz reservieren.</h2>
       <p class="lead">Die Reservation ist kostenlos und unverbindlich: Du merkst dir einen Platz vor, ich melde mich innert weniger Tage. Fest gebucht ist der Platz, sobald die Anzahlung eingegangen ist.</p>
       <div class="res-raster">
@@ -466,18 +506,22 @@
           <div class="res-meldung" id="resMeldung" role="status"></div>
         </form>
         <aside class="res-seite">
-          <h3>Lieber direkt?</h3>
-          <p>Schreib mir oder ruf an, wenn du Fragen hast oder beide Wochen zusammen möchtest.</p>
+          <h3>So geht es weiter</h3>
+          <ol>
+            <li>Du reservierst hier oder schreibst mir.</li>
+            <li>Ich melde mich mit allen Details und der Kontoangabe.</li>
+            <li>Mit der Anzahlung von CHF 300 ist dein Platz fix.</li>
+            <li>Im Frühling treffen wir uns zum Crew-Apéro.</li>
+          </ol>
           <div class="wege">
             <a class="knopf rand" href="mailto:patrick.heinzer@gmail.com?subject=Anfrage%20T%C3%B6rn">E-Mail schreiben</a>
-            <a class="knopf rand" href="tel:+41762286077">+41 76 228 60 77</a>
+            <a class="knopf rand" href="tel:+41796899945">+41 79 689 99 45</a>
           </div>
           <p class="legende"><i class="g"></i>gebucht <i class="r"></i>reserviert <i></i>frei</p>
         </aside>
       </div>
     </div>
   </section>
-
 
   <!-- Netlify Forms: dient nur der E-Mail-Benachrichtigung bei neuen Reservationen, wird von /api/reservieren befüllt -->
   <form name="reservation" netlify netlify-honeypot="bot-field" hidden>
@@ -490,11 +534,11 @@
     <div class="spalten">
       <div>
         <a class="marke" href="#top">törnzeit</a>
-        <p style="margin-top:.8rem;max-width:38ch">Meilentörns, Ausbildungstörns und Feriensegeln im Mittelmeer.</p>
-        <p style="margin-top:.8rem">Patrick Heinzer<br>Eichmattstrasse 116a<br>6333 Hünenberg See</p>
+        <p class="claim">Privates Mitsegeln im Mittelmeer. Kein kommerzielles Angebot, Kosten werden geteilt.</p>
+        <p class="adresse">Patrick Heinzer<br>Eichmattstrasse 116a<br>6333 Hünenberg See</p>
       </div>
       <div>
-        <h4>Törns</h4>
+        <h4>Törns 2027</h4>
         <ul>
           <li><a href="sardinien-korsika-2027/">Segeln ab Sardinien, KW 36</a></li>
           <li><a href="sardinien-korsika-2027/woche-2/">Segeln ab Sardinien, KW 37</a></li>
@@ -517,6 +561,6 @@
   </div>
 </footer>
 
-<script src="/js/start.js" defer></script>
+<script src="js/start.js" defer></script>
 </body>
 </html>

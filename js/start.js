@@ -14,23 +14,24 @@ knopf.addEventListener('click',()=>{
 });
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('offen');knopf.setAttribute('aria-expanded',false)}});
 
-// Countdown bis zum nächsten Törn. Neue Törns hier eintragen (Datei js/start.js), der nächste zukünftige wird angezeigt.
-const toerns=[
-  {start:'2027-09-04T14:00:00+02:00',ort:'Olbia'},
-  {start:'2027-09-11T14:00:00+02:00',ort:'Olbia'}
-];
-const tage=document.getElementById('tage'),einheit=document.getElementById('einheit'),rest=document.getElementById('rest'),ziel=document.querySelector('.uhr .ziel');
+// Countdown pro Törn-Karte. Startzeit steht im Attribut data-start der jeweiligen .uhr
+const uhren=[...document.querySelectorAll('.uhr[data-start]')].map(el=>({el,start:new Date(el.dataset.start),felder:el.querySelectorAll('b')}));
+const pad=n=>String(n).padStart(2,'0');
 function tick(){
   const jetzt=Date.now();
-  const n=toerns.map(t=>({...t,ms:new Date(t.start)-jetzt})).filter(t=>t.ms>0).sort((a,b)=>a.ms-b.ms)[0];
-  if(!n){tage.textContent='Bald';einheit.textContent='neue Törns';ziel.textContent='Termine folgen';rest.textContent='';return}
-  const d=Math.floor(n.ms/864e5),h=Math.floor(n.ms%864e5/36e5),m=Math.floor(n.ms%36e5/6e4),s=Math.floor(n.ms%6e4/1e3);
-  tage.textContent=d;
-  einheit.textContent=d===1?'Tag':'Tage';
-  ziel.textContent='bis Leinen los in '+n.ort;
-  rest.textContent=String(h).padStart(2,'0')+' Std  '+String(m).padStart(2,'0')+' Min  '+String(s).padStart(2,'0')+' Sek';
+  for(const u of uhren){
+    const ms=u.start-jetzt;
+    if(ms<=0){ if(!u.el.classList.contains('vorbei')){u.el.classList.add('vorbei');u.el.textContent='Leinen los!';} continue; }
+    const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+    u.felder[0].textContent=d; u.felder[1].textContent=pad(h); u.felder[2].textContent=pad(m); u.felder[3].textContent=pad(s);
+  }
 }
 tick();setInterval(tick,1000);
+
+// «Reservieren»-Knöpfe auf den Karten wählen den Törn im Formular vor
+document.querySelectorAll('a[data-wahl]').forEach(a=>a.addEventListener('click',()=>{
+  const sel=document.getElementById('rToern'); if(sel&&[...sel.options].some(o=>o.value===a.dataset.wahl)){sel.value=a.dataset.wahl;sel.dispatchEvent(new Event('change'));}
+}));
 document.getElementById('jahr').textContent=new Date().getFullYear();
 
 // Reservationsformular
