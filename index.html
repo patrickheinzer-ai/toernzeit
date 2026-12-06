@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Törnzeit – Mitsegeln ab Sardinien mit Patrick</title>
-<meta name="description" content="Privat mitsegeln auf einer 48-Fuss-Yacht ab Olbia, Sardinien. Zwei Wochen im September 2027, kleine Crew, Kosten geteilt. Anfängerinnen und Anfänger willkommen.">
+<title>Törnzeit – Privat mitsegeln mit Patrick</title>
+<meta name="description" content="Privat mitsegeln mit kleiner Crew: Mittelmeer, Bretagne, Atlantik. Kein kommerzielles Angebot, Kosten geteilt. Nächste Törns: Sardinien, September 2027.">
 <link rel="canonical" href="https://toernzeit.ch/">
-<meta property="og:title" content="Törnzeit – Mitsegeln ab Sardinien">
-<meta property="og:description" content="Privat mitsegeln auf einer 48-Fuss-Yacht ab Olbia. September 2027, kleine Crew, Kosten geteilt.">
+<meta property="og:title" content="Törnzeit – Privat mitsegeln">
+<meta property="og:description" content="Privat mitsegeln mit kleiner Crew: Mittelmeer, Bretagne, Atlantik. Kosten geteilt.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_CH">
 <meta property="og:url" content="https://toernzeit.ch/">
@@ -161,7 +161,14 @@
   .schiff dd{color:var(--dunst);font-size:.92rem;margin-top:.25rem}
   .schiff p{color:var(--dunst);margin-top:1rem}
 
-  .revier .mosaik{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2.5rem}
+  .reviere{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linie)}
+  .reviere article{padding:2rem 2rem 0 0;border-right:1px solid var(--linie);margin-right:2rem}
+  .reviere article:last-child{border:0;margin:0;padding-right:0}
+  .reviere h3{margin-bottom:.8rem}
+  .reviere p{color:var(--dunst)}
+  .reviere .tag{color:var(--smeraldo);font-weight:600;font-size:.88rem;margin-top:.8rem}
+  @media(max-width:860px){.reviere{grid-template-columns:1fr}.reviere article{border-right:0;margin:0;padding:1.6rem 0;border-bottom:1px solid var(--linie)}}
+  .revier .mosaik{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:3rem}
   @media(max-width:700px){.revier .mosaik{grid-template-columns:1fr}}
   .revier figure{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/5}
   .revier figure img{width:100%;height:100%;object-fit:cover}
@@ -237,7 +244,7 @@
       <a href="#so">So segeln wir</a>
       <a href="#skipper">Skipper</a>
       <a href="#schiff">Schiff</a>
-      <a href="#revier">Revier</a>
+      <a href="#revier">Reviere</a>
       <a href="#fragen">Fragen</a>
     </nav>
     <div class="rechts">
@@ -252,22 +259,22 @@
   <section class="hero">
     <img class="bg" src="bilder/hero-amwind.jpg" alt="Am Wind vor der Küste: Gischt über dem Vorschiff, Sonne und tiefblaues Meer" fetchpriority="high">
     <div class="innen">
-      <p class="kicker">Privat mitsegeln, September 2027</p>
+      <p class="kicker">Privat mitsegeln</p>
       <h1>Komm mit <em>an Bord.</em></h1>
-      <p>Ich bin Patrick, segle seit Jahren im Mittelmeer und nehme im September 2027 zwei Wochen lang kleine Crews mit ab Sardinien. Kein kommerzielles Angebot: Wir teilen uns Schiff, Kosten und Bordarbeit. Erfahrung brauchst du keine, Lust aufs Meer schon.</p>
+      <p>Ich bin Patrick und segle im Mittelmeer, in der Bretagne und auf dem Atlantik. Ein paar Mal im Jahr nehme ich kleine Crews mit. Kein kommerzielles Angebot: Wir teilen uns Schiff, Kosten und Bordarbeit. Erfahrung brauchst du keine, Lust aufs Meer schon.</p>
       <div class="knoepfe">
         <a class="knopf voll" href="#toerns">Zu den Törns</a>
         <a class="knopf rand" href="#so">So segeln wir</a>
       </div>
-      <div class="merk"><span>8 Plätze pro Törn</span><span>48-Fuss-Yacht, Baujahr 2023</span><span>ab Olbia, Sardinien</span><span>CHF 650 pro Person und Woche</span></div>
+      <div class="merk"><span>Kleine Crews, max. 8 Personen</span><span>Kosten geteilt, kein Gewinn</span><span>Anfängerinnen und Anfänger willkommen</span><span>Nächste Törns: Sardinien, September 2027</span></div>
     </div>
   </section>
 
   <section class="block toerns" id="toerns">
     <div class="innen">
       <div class="kopfzeile">
-        <div><p class="kicker">Törns 2027</p><h2>Zwei Wochen, eine Yacht, zwei Crews.</h2></div>
-        <p class="lead">Die Andromaca liegt beide Wochen in Olbia. Du kommst eine Woche mit oder bleibst für beide. Die Uhren laufen bis Leinen los am Samstagnachmittag.</p>
+        <div><p class="kicker">Nächste Törns</p><h2>Sardinien 2027: Zwei Wochen, eine Yacht, zwei Crews.</h2></div>
+        <p class="lead">Die Andromaca liegt beide Wochen in Olbia. Du kommst eine Woche mit oder bleibst für beide. Die Uhren laufen bis Leinen los am Samstagnachmittag. Weitere Törns kündige ich hier an.</p>
       </div>
       <div class="toernliste">
         <article class="toern" id="kw36">
@@ -339,20 +346,20 @@
         <article>
           <div class="nr">3</div>
           <h3>Wetter entscheidet mit</h3>
-          <p>Die Route ist ein Vorschlag. Bei Mistral bleiben wir in den Buchten Sardiniens, bei ruhiger See segeln wir hinüber nach Korsika. Sicherheit geht vor Plan, und die schönsten Tage sind oft die ungeplanten.</p>
+          <p>Die Route ist ein Vorschlag. Bläst es zu stark, bleiben wir in geschützten Buchten; bei ruhiger See nehmen wir den längeren Schlag. Sicherheit geht vor Plan, und die schönsten Tage sind oft die ungeplanten.</p>
         </article>
       </div>
 
       <div class="kosten">
         <div>
-          <h3>Was eine Woche kostet</h3>
-          <p>Der Törnbeitrag von CHF 650 deckt die Yacht, die Kautionsversicherung, Endreinigung und Bettwäsche. Dazu kommt die Bordkasse, die wir vor Ort gemeinsam führen und am Ende abrechnen. Die Anreise nach Olbia organisierst du selbst; ab Zürich fliegt man anderthalb Stunden.</p>
-          <p>Mit der Reservation merkst du dir deinen Platz vor. Fest gebucht ist er, sobald die Anzahlung von CHF 300 bei mir ist. Der Rest ist bis Ende Juni 2027 fällig.</p>
+          <h3>Was eine Woche kostet, Beispiel Sardinien 2027</h3>
+          <p>Der Törnbeitrag deckt die Yacht, die Kautionsversicherung, Endreinigung und Bettwäsche. Dazu kommt die Bordkasse, die wir vor Ort gemeinsam führen und am Ende abrechnen. Die Anreise zum Starthafen organisierst du selbst. Jeder Törn hat seinen eigenen Beitrag, er steht bei der Ausschreibung.</p>
+          <p>Mit der Reservation merkst du dir deinen Platz vor, ohne Anzahlung. Fest gebucht ist er, sobald der Törnbeitrag bei mir eingegangen ist; wann das spätestens sein muss, machen wir zusammen ab.</p>
         </div>
         <table>
           <tr><td>Törnbeitrag pro Person<small>Yacht, Versicherung, Reinigung, Wäsche</small></td><td>CHF 650</td></tr>
           <tr><td>Bordkasse, Richtwert<small>Diesel, Häfen, Essen und Trinken an Bord</small></td><td>ca. CHF 250</td></tr>
-          <tr><td>Anreise Olbia<small>Flug oder Fähre, selbst organisiert</small></td><td>ab ca. CHF 200</td></tr>
+          <tr><td>Anreise Olbia<small>Flug, selbst organisiert</small></td><td>ab ca. CHF 200</td></tr>
           <tr class="summe"><td>Richtwert pro Woche</td><td>ca. CHF 1100</td></tr>
         </table>
       </div>
@@ -365,7 +372,7 @@
       <div>
         <p class="kicker">Dein Skipper</p>
         <h2>Patrick</h2>
-        <p>Ich segle seit über zwanzig Jahren, zuerst auf dem Zugersee, dann im Mittelmeer, in Kroatien und auf dem Atlantik. 2024 habe ich den Hochseeschein und den Swiss Offshore Skipper gemacht, seither nehme ich eigene Crews mit.</p>
+        <p>Ich segle seit über zwanzig Jahren: auf dem Zugersee, im Mittelmeer, in der Bretagne und auf dem Atlantik. 2024 habe ich den Hochseeschein und den Swiss Offshore Skipper gemacht, seither nehme ich eigene Crews mit.</p>
         <p>Am liebsten habe ich gemischte Crews: Leute mit Erfahrung, die mit anpacken, und Neulinge, die zum ersten Mal spüren, wie das Schiff am Wind loszieht. Ruhig, gut vorbereitet und ohne Drill.</p>
         <p>Zu Hause bin ich in Hünenberg See am Zugersee. Wenn ich nicht auf dem Wasser bin, stehe ich in der Werkstatt und baue Möbel aus Massivholz.</p>
         <p class="zitat">«Das Schönste am Segeln: Am Abend weisst du genau, was du heute gemacht hast.»</p>
@@ -407,7 +414,7 @@
     <div class="innen raster">
       <img src="bilder/andromaca-cockpit.jpg" alt="Cockpit der Andromaca mit Doppelsteuerstand und Bimini" loading="lazy">
       <div>
-        <p class="kicker">Das Schiff</p>
+        <p class="kicker">Das Schiff 2027</p>
         <h2>Andromaca</h2>
         <p>Eine Beneteau Oceanis 46.1 aus dem Jahr 2023, gechartert bei Spartivento in Olbia. Viel Platz im Cockpit, ein heller Salon und vier Doppelkabinen mit je eigener Nasszelle. Sie segelt gutmütig und schnell genug, dass es Spass macht.</p>
         <dl>
@@ -423,13 +430,30 @@
   <section class="block revier" id="revier">
     <div class="innen">
       <div class="kopfzeile">
-        <div><p class="kicker">Das Revier</p><h2>Nordsardinien und die Strasse von Bonifacio.</h2></div>
-        <p class="lead">Granitinseln, türkises Wasser und auf der anderen Seite die weissen Klippen Korsikas. Kurze Distanzen zwischen den Ankerplätzen, dazu verlässlicher Nachmittagswind. Ein Revier, das Anfängerinnen entspannt und Erfahrene nicht langweilt.</p>
+        <div><p class="kicker">Reviere</p><h2>Drei Meere, drei Arten zu segeln.</h2></div>
+        <p class="lead">Jedes Revier hat seinen eigenen Rhythmus. Welches an der Reihe ist, steht bei der Ausschreibung des Törns.</p>
+      </div>
+      <div class="reviere">
+        <article>
+          <h3>Mittelmeer</h3>
+          <p>Kurze Schläge, warmes Wasser, abends im Hafen oder vor Anker. Sardinien, Korsika, Balearen, Kroatien. Das Revier für den Einstieg und für Ferien unter Segeln.</p>
+          <p class="tag">Feriensegeln · Ausbildung</p>
+        </article>
+        <article>
+          <h3>Bretagne</h3>
+          <p>Tide, Strom und Nebel: Hier wird navigiert. Zwischen Saint-Malo, den Kanalinseln und den Granitküsten lernst du, mit Gezeitenfenstern zu planen und bei jedem Wetter sicher anzulegen.</p>
+          <p class="tag">Skippertraining · Meilen</p>
+        </article>
+        <article>
+          <h3>Atlantik</h3>
+          <p>Lange Schläge, Wachsystem, Nächte unter Sternen. Kanaren, Azoren, Biskaya. Für alle, die Seemeilen sammeln oder einmal erleben wollen, wie es ist, tagelang kein Land zu sehen.</p>
+          <p class="tag">Meilentörn · Offshore</p>
+        </article>
       </div>
       <div class="mosaik">
-        <figure><img src="bilder/la-maddalena.jpg" alt="" loading="lazy"><figcaption><b>La Maddalena</b><span>Nationalpark mit sieben Hauptinseln und unzähligen Buchten</span></figcaption></figure>
-        <figure><img src="bilder/bonifacio.jpg" alt="" loading="lazy"><figcaption><b>Bonifacio</b><span>Korsikas Festungsstadt hoch über dem Fjordhafen</span></figcaption></figure>
-        <figure><img src="bilder/lavezzi.jpg" alt="" loading="lazy"><figcaption><b>Lavezzi</b><span>Granitfelsen und Sandbuchten in der Strasse von Bonifacio</span></figcaption></figure>
+        <figure><img src="bilder/la-maddalena.jpg" alt="" loading="lazy"><figcaption><b>La Maddalena</b><span>Sardinien 2027: Nationalpark mit sieben Hauptinseln</span></figcaption></figure>
+        <figure><img src="bilder/bonifacio.jpg" alt="" loading="lazy"><figcaption><b>Bonifacio</b><span>Sardinien 2027: Korsikas Festungsstadt über dem Fjordhafen</span></figcaption></figure>
+        <figure><img src="bilder/lavezzi.jpg" alt="" loading="lazy"><figcaption><b>Lavezzi</b><span>Sardinien 2027: Granitfelsen in der Strasse von Bonifacio</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -448,23 +472,23 @@
         </details>
         <details>
           <summary>Was ist mit Seekrankheit?</summary>
-          <p>Im September sind die Distanzen kurz und wir segeln meist in Küstennähe. Wer empfindlich ist, nimmt am ersten Tag vorsorglich ein Mittel aus der Apotheke und bleibt an Deck mit Blick zum Horizont. Bei den meisten legt es sich nach einem Tag.</p>
+          <p>Beim Feriensegeln sind die Distanzen kurz und wir bleiben meist in Küstennähe. Wer empfindlich ist, nimmt am ersten Tag vorsorglich ein Mittel aus der Apotheke und bleibt an Deck mit Blick zum Horizont. Bei den meisten legt es sich nach einem Tag. Für Atlantik-Törns sprechen wir das vorher an.</p>
         </details>
         <details>
           <summary>Wie wohnt man an Bord?</summary>
-          <p>Die Andromaca hat vier Doppelkabinen, jede mit eigener Nasszelle, dazu einen grossen Salon. Du teilst dir die Kabine mit einer Person deiner Wahl oder einem anderen Crewmitglied. In KW 37 kannst du eine Doppelkabine auch allein nutzen.</p>
+          <p>In Doppelkabinen, meist mit eigener Nasszelle. Du teilst dir die Kabine mit einer Person deiner Wahl oder einem anderen Crewmitglied. Wo eine Kabine allein möglich ist, steht es bei der Ausschreibung, 2027 zum Beispiel in KW 37.</p>
         </details>
         <details>
           <summary>Wie läuft das mit den Kosten genau?</summary>
-          <p>Der Törnbeitrag von CHF 650 geht vorab an mich und deckt Yacht, Versicherung und Reinigung. Vor Ort legen alle den gleichen Betrag in die Bordkasse, aus der Diesel, Hafengebühren und Einkäufe bezahlt werden. Am Ende rechnen wir ab, was übrig ist, kommt zurück.</p>
+          <p>Der Törnbeitrag geht vorab an mich und deckt Yacht, Versicherung und Reinigung. Vor Ort legen alle den gleichen Betrag in die Bordkasse, aus der Diesel, Hafengebühren und Einkäufe bezahlt werden. Am Ende rechnen wir ab, was übrig ist, kommt zurück.</p>
         </details>
         <details>
           <summary>Was passiert, wenn ich absagen muss?</summary>
-          <p>Bis Ende Mai 2027 erhältst du die Anzahlung zurück, wenn ich den Platz neu besetzen kann. Danach hilft eine eigene Reiserücktrittsversicherung. Sag mir früh Bescheid, dann finden wir fast immer eine Lösung.</p>
+          <p>Eine Reservation kannst du jederzeit zurückziehen. Ist der Törnbeitrag schon bezahlt, bekommst du ihn zurück, sobald ich den Platz neu besetzen kann. Für alles andere hilft eine Reiserücktrittsversicherung. Sag mir früh Bescheid, dann finden wir fast immer eine Lösung.</p>
         </details>
         <details>
           <summary>Wann und wo geht es los?</summary>
-          <p>Treffpunkt ist am Samstag zwischen 14 und 16 Uhr in der Marina von Olbia/Portisco. Der Törn endet am Samstag darauf gegen 9 Uhr mit dem Ausschiffen. Der Flughafen Olbia ist 20 Minuten entfernt.</p>
+          <p>Jeder Törn beginnt und endet im Charterhafen, Details stehen auf der Törnseite. Sardinien 2027: Treffpunkt Samstag zwischen 14 und 16 Uhr in der Marina von Olbia/Portisco, Ausschiffen am Samstag darauf gegen 9 Uhr. Der Flughafen Olbia ist 20 Minuten entfernt.</p>
         </details>
         <details>
           <summary>Was muss ich mitnehmen?</summary>
@@ -478,7 +502,7 @@
     <div class="innen">
       <p class="kicker">Mitsegeln</p>
       <h2>Platz reservieren.</h2>
-      <p class="lead">Die Reservation ist kostenlos und unverbindlich: Du merkst dir einen Platz vor, ich melde mich innert weniger Tage. Fest gebucht ist der Platz, sobald die Anzahlung eingegangen ist.</p>
+      <p class="lead">Die Reservation ist kostenlos und unverbindlich: Du merkst dir einen Platz vor, ich melde mich innert weniger Tage. Fest gebucht ist der Platz, sobald der Törnbeitrag eingegangen ist.</p>
       <div class="res-raster">
         <form class="res-form" id="resForm" novalidate>
           <div class="feld">
@@ -510,8 +534,8 @@
           <ol>
             <li>Du reservierst hier oder schreibst mir.</li>
             <li>Ich melde mich mit allen Details und der Kontoangabe.</li>
-            <li>Mit der Anzahlung von CHF 300 ist dein Platz fix.</li>
-            <li>Im Frühling treffen wir uns zum Crew-Apéro.</li>
+            <li>Mit dem Törnbeitrag ist dein Platz fix, keine Anzahlung.</li>
+            <li>Vor dem Törn treffen wir uns zum Crew-Apéro.</li>
           </ol>
           <div class="wege">
             <a class="knopf rand" href="mailto:patrick.heinzer@gmail.com?subject=Anfrage%20T%C3%B6rn">E-Mail schreiben</a>
@@ -538,7 +562,7 @@
         <p class="adresse">Patrick Heinzer<br>Eichmattstrasse 116a<br>6333 Hünenberg See</p>
       </div>
       <div>
-        <h4>Törns 2027</h4>
+        <h4>Nächste Törns</h4>
         <ul>
           <li><a href="sardinien-korsika-2027/">Segeln ab Sardinien, KW 36</a></li>
           <li><a href="sardinien-korsika-2027/woche-2/">Segeln ab Sardinien, KW 37</a></li>
